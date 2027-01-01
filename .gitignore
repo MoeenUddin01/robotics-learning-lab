@@ -1,0 +1,14 @@
+# ROS 2 / colcon output
+build/
+install/
+log/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Local files
+.env
+.DS_Store
+*.swp
