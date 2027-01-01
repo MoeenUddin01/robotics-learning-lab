@@ -1,14 +1,58 @@
-# ROS 2 / colcon output
+# ROS 2 / colcon and CMake output (at any depth)
 build/
 install/
 log/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+CTestTestfile.cmake
+Testing/
+*.o
+*.a
+*.so
+*.so.*
+*.dll
+*.exe
+*.dylib
+*.deb
+*.rpm
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.bag
+*.db3
+*.mcap
 
 # Python
 __pycache__/
 *.py[cod]
 .venv/
+.venv*/
+venv/
+.pytest_cache/
+*.egg-info/
 
 # Local files
 .env
+.env.*
+!.env.example
+.aws/
+.ssh/
+credentials*
+secrets*
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+.ros/
+.vscode/
+.idea/
 .DS_Store
 *.swp
+*.swo
+*~
+tmp/
+.local/
+# PDFs deliberately authored for this lab are tracked; no blanket PDF ignore.

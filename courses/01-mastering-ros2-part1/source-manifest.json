@@ -1,0 +1,11 @@
+{
+  "master_ros2_pkg/CMakeLists.txt": "5227fe6347603e2ecda6a65b06a32300c4b0cb554ba182a5abca7edf92d10fae",
+  "master_ros2_pkg/package.xml": "6f99fdd612e02849f9d92cd9ae356363fec3015c420f0e101519089378c50bf4",
+  "master_ros2_pkg/src/custom_publisher.cpp": "fae54b49a79e3cf81cd689b2718ef4edfde15da1416d60a81253273b47dcc414",
+  "master_ros2_pkg/src/custom_subscriber.cpp": "cabe387439b9388469220c9f1a5c166de792f4ecb7d0681025c932906dd87099",
+  "master_ros2_pkg/src/publisher_node.cpp": "31c4409f49e36b4f644adabf06fb69837488f626139db8f383ad820182f3ad06",
+  "master_ros2_pkg/src/subscriber_node.cpp": "0fc826802f3286cc1b66b986c3776d67947a6cdb321e0ec21be9f0ba6459ce2d",
+  "master_ros2_interface/CMakeLists.txt": "d0a508f3e636173ab605b5469b69b5d609f01d97655de0c4b2d95aefbe0bd125",
+  "master_ros2_interface/msg/CustomMsg.msg": "1a80a6d71259ab8abf407d885bd44b92757435e7cb0c7396e8f32c90724d3ab2",
+  "master_ros2_interface/package.xml": "833da8ae07dd79b7161a843547c5b2dc92579336fcaae1ee8168e095cc35cd80"
+}

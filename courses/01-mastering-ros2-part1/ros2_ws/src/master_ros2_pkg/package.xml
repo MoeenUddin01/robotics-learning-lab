@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>master_ros2_pkg</name>
+  <version>0.0.0</version>
+  <description>ROS 2 C++ publisher and subscriber nodes</description>
+  <maintainer email="moeenuddin051@gmail.com">moeen</maintainer>
+  <license>TODO: License declaration</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>rclcpp</depend>
+  <depend>std_msgs</depend>
+  <depend>master_ros2_interface</depend>
+
+  <test_depend>ament_lint_auto</test_depend>
+  <test_depend>ament_lint_common</test_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

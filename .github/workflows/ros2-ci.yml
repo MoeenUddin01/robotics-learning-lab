@@ -1,0 +1,31 @@
+name: ROS 2 Jazzy build and smoke tests
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  jazzy:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ros-tooling/setup-ros@v0.7
+        with:
+          required-ros-distributions: jazzy
+      - name: Install package dependencies
+        shell: bash
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          rosdep update --rosdistro jazzy
+          rosdep install --from-paths courses/01-mastering-ros2-part1/ros2_ws/src --ignore-src --rosdistro jazzy -y
+      - name: Build and test repository packages
+        shell: bash
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          cd courses/01-mastering-ros2-part1/ros2_ws
+          colcon build --symlink-install --packages-up-to master_ros2_pkg
+          source install/local_setup.bash
+          colcon test --packages-select master_ros2_interface master_ros2_pkg --return-code-on-test-failure
+          colcon test-result --verbose
+          cd ../../..
+          export ROS_DOMAIN_ID=87
+          export ROS_LOG_DIR="$RUNNER_TEMP/ros-logs"
+          python3 scripts/smoke-test.py
