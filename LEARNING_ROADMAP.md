@@ -6,8 +6,8 @@ This is a personal study sequence, not official Coursera module numbering. See [
 | --- | --- | --- |
 | ROS 2 Part 1 | Architecture, nodes, topics, C++, interfaces, QoS | Messaging and QoS verified; fundamentals practical partial |
 | Finish Part 1 | Parameters, launch/YAML, services, actions, executors, lifecycle | Planned; implement and test each independently |
-| Part 2 | Robot modeling, simulation and control | Planned; exact course mapping pending |
-| Robot description | URDF/Xacro, links, joints, TF2 transforms, RViz2 | Planned in this repository; external notes are not completion evidence |
+| [Part 2](courses/02-robot-modeling-simulation-control/README.md) | Robot Modeling, Simulation, and Control with ROS 2 | Module 1 in progress; course identity confirmed |
+| Robot description | URDF/Xacro, links, joints, TF2 transforms, RViz2 | Standalone RRBot validated; new headless TF verified; final RViz motion pending; Xacro/packaging planned |
 | Simulation | Gazebo, sensors, robot controllers, ros2_control | Planned |
 | Manipulation | MoveIt 2, planning scenes, collision checks | Planned |
 | Navigation | Nav2, localization, mapping, path planning | Planned |

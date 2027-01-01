@@ -51,3 +51,17 @@ python scripts/build-revision-pdfs.py
 The default font directory is `/usr/share/fonts/truetype/dejavu`; set `LAB_PDF_FONT_DIR` to a directory containing DejaVuSans.ttf, DejaVuSans-Bold.ttf and DejaVuSansMono.ttf on other platforms. The PDF script resolves repository paths itself and uses invariant metadata for reproducible output with the same inputs, ReportLab version and fonts. No network downloads occur during rendering. It supports the subset of Markdown used by these master notes, not arbitrary GitHub Markdown/Mermaid.
 
 For layout inspection use Poppler (`pdftoppm -scale-to 1200 -png INPUT.pdf OUTPUT_PREFIX`) and review the images; `pdfinfo` reports page counts. Regenerate from Markdown rather than editing PDFs. Only authored revision PDFs are intentionally tracked.
+
+## Part 2 standalone RRBot follow-on smoke test
+
+Use a fresh shell with only the tools venv and native base; the Part 1 setup script intentionally adds its own overlay and is unnecessary for Module 1.
+
+```bash
+source ~/ros2-tools/bin/activate
+source ~/ros2_jazzy/install/setup.bash
+ROS_LOG_DIR=/tmp/rrbot-test-logs python scripts/smoke-test-rrbot.py
+```
+
+Requires installed robot_state_publisher, joint_state_publisher, rclpy, TF2 Python support and their interfaces. This new harness uses domain 96 by default, starts only its own non-GUI publisher processes and stops them in cleanup. Keep that domain free of other publishers. Each observation has a 15-second bound. It checks retained URDF content, two joint positions, static base height and composed link3 translation/orientation at zero and nonzero angles. Its analytic expectations are specific to the unchanged standalone RRBot dimensions; a deliberate model change needs revised expectations.
+
+This is scoped new follow-on verification, not historical coursework or evidence of GUI rendering, slider interaction, dynamics or physical control. The local file-argument fallback for robot_state_publisher was tested; it is deprecated in favor of a robot_description parameter. Current CI adds only check_urdf parsing for the standalone model and preserves Part 1 checks; it does not claim to run this headless test or a GUI test remotely. See [Module 1 evidence](../courses/02-robot-modeling-simulation-control/modules/01-robot-3d-modeling/evidence/README.md).

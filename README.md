@@ -12,6 +12,8 @@ As of **2027-01-01**, two original ROS packages containing nine source/configura
 
 Lessons 2-5 have verified practical evidence. Lesson 1 is implemented but unverified as a complete practical (turtlesim has not been exercised). Parameters, launch/YAML, services, actions, executors/callback-group comparisons, and lifecycle nodes remain planned in the learner's source. Knowing a concept or having a demo installed does not establish coursework completion.
 
+Part 2, **Robot Modeling, Simulation, and Control with ROS 2**, is now [in progress](courses/02-robot-modeling-simulation-control/README.md). Module 1 preserves the actual two-DOF RRBot URDF and the original 11-page revision PDF. Both original/copy models validate; a new headless check verifies retained description, joint states and composed TF at two configurations. Final RViz rendering and responsive slider movement remain pending. Historical package builds and GUI startup are labeled separately from new evidence.
+
 ## Navigation
 
 | Area | Purpose |
@@ -19,6 +21,8 @@ Lessons 2-5 have verified practical evidence. Lesson 1 is implemented but unveri
 | [Learning roadmap](LEARNING_ROADMAP.md) | Current ROS 2 work and future subjects |
 | [Progress](PROGRESS.md) | Status, evidence, next steps and verification dates |
 | [First course](courses/01-mastering-ros2-part1/README.md) | Provisional course identity, practicals and source inventory |
+| [Part 2: modeling, simulation and control](courses/02-robot-modeling-simulation-control/README.md) | Module 1 lessons, canonical RRBot and evidence |
+| [Part 2 revision and original PDF](courses/02-robot-modeling-simulation-control/modules/01-robot-3d-modeling/revision/README.md) | Editable modeling notes and preserved 11-page guide |
 | [Reusable packages](courses/01-mastering-ros2-part1/ros2_ws/src) | C++ code and custom message definition |
 | [Revision notes](courses/01-mastering-ros2-part1/revision/README.md) | Editable masters and generated PDFs |
 | [Projects](projects/README.md) | Practical project record |
@@ -31,7 +35,7 @@ Lessons 2-5 have verified practical evidence. Lesson 1 is implemented but unveri
 
 The inspected local host runs Ubuntu 26.04.1, source-built ROS 2 Jazzy, Python 3.14.4 in a tools venv, C++17, ament/CMake, colcon and Fast DDS through `rmw_fastrtps_cpp`. Local source installation is a custom environment, not an assertion of official Jazzy binary support on Ubuntu 26.04. Python is used for tools and validation; no original Python ROS nodes were found.
 
-The independent [CI workflow](.github/workflows/ros2-ci.yml) targets Ubuntu 24.04 and packaged Jazzy. It has been prepared locally but has **not run on GitHub**. Official Jazzy Ubuntu binary instructions target Noble 24.04; see [references](resources/references.md). Docker is optional, not required for this lab.
+The independent [CI workflow](.github/workflows/ros2-ci.yml) targets Ubuntu 24.04 and packaged Jazzy. Its new Part 2 validator step has **not run remotely**; local checks do not establish a remote CI result. Official Jazzy Ubuntu binary instructions target Noble 24.04; see [references](resources/references.md). Docker is optional, not required for this lab.
 
 ## Quick start and build
 
@@ -114,10 +118,10 @@ The service and action diagrams explain planned concepts; no corresponding learn
 - [Custom interface](courses/01-mastering-ros2-part1/lessons/04-custom-messages/README.md): `string data` and `int32 number`, with working generated types.
 - [QoS experiment](courses/01-mastering-ros2-part1/lessons/05-qos/README.md): tested compatibility with a positive control.
 
-The next implementation is an explicitly new `robot_speed` parameter exercise, followed by launch/YAML. Future areas include URDF, TF2, RViz2, Gazebo, MoveIt 2, Nav2, mathematics and perception; all remain planned in [the roadmap](LEARNING_ROADMAP.md).
+Part 1 follow-on work includes a new `robot_speed` parameter exercise, then launch/YAML. Part 2 [Module 1](courses/02-robot-modeling-simulation-control/modules/01-robot-3d-modeling/README.md) now covers URDF modeling with verified parsing and headless TF; finish its visual acceptance checklist before adding Xacro, a description package and launch automation. Gazebo, MoveIt 2, Nav2, mathematics and perception remain planned in [the roadmap](LEARNING_ROADMAP.md).
 
 ## Keeping this record current
 
 Preview source changes with `python3 scripts/sync-source.py`; use `--apply` only after reviewing the proposed files. It never deletes either tree. Review the diff, rebuild, test, update lesson status and regenerate PDFs before committing. The [source manifest](courses/01-mastering-ros2-part1/source-manifest.json) records the initial migration hashes and must not be rewritten to disguise later changes.
 
-This migration is committed locally and awaits owner approval before push or remote settings changes. The existing public repository contains the earlier scaffold until this work is approved.
+The Part 1 migration was published after owner approval. The new Part 2 integration is prepared locally and stops before push; no license, remote, visibility or history changes are made. Review the Part 2 evidence and current Git diff before approving its publication.

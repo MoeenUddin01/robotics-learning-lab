@@ -111,3 +111,61 @@ Distinct DDS implementations usable through their ROS RMW adapters.
 ## Zenoh
 
 A different communication middleware with a ROS RMW implementation; not a DDS implementation.
+
+## Part 2 modeling terminology
+
+### Robot model
+
+A representation of geometry, structure, motion, dynamics or interactions chosen for a particular engineering question.
+
+### Link
+
+A rigid robot part or reference frame. Its frame need not coincide with its visual center.
+
+### Joint
+
+A parent-child connection defining relative motion and its frame/axis/limits.
+
+### Degrees of freedom (DOF)
+
+The number of independent configuration variables; the RRBot has two revolute DOF.
+
+### URDF
+
+Unified Robot Description Format, an XML-based description of rigid links and joints in a rooted tree.
+
+### Xacro
+
+XML macro preprocessing for properties, expressions, reusable components and conditional descriptions; output is ordinary URDF.
+
+### Visual / collision / inertial
+
+Separate descriptions of appearance, collision shape and mass distribution. Only visual geometry exists in the migrated RRBot.
+
+### Joint origin / visual origin
+
+A joint origin places the joint frame relative to its parent at zero position; a visual origin places geometry relative to its link.
+
+### Forward / inverse kinematics
+
+Forward maps joint values to poses; inverse seeks configurations for a requested pose and may have multiple or no solutions.
+
+### TF / TF2
+
+ROS transform data and tooling for relating timestamped coordinate frames. Dynamic transforms use /tf; fixed transforms use /tf_static.
+
+### Robot State Publisher
+
+A node that reads URDF and joint positions to compute link transforms; in this setup also publishes retained robot_description.
+
+### Joint State Publisher
+
+A tool that publishes joint positions from a model; its GUI adds sliders, not physical motor control.
+
+### RViz2
+
+A ROS 3D data/model visualizer; it is not a physics simulator.
+
+### CAD / mesh
+
+CAD describes engineered parts/assemblies; a mesh represents surfaces. Mesh export alone does not define joints or complete physical properties.

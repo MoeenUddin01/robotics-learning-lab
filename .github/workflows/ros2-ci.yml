@@ -29,3 +29,10 @@ jobs:
           export ROS_DOMAIN_ID=87
           export ROS_LOG_DIR="$RUNNER_TEMP/ros-logs"
           python3 scripts/smoke-test.py
+      - name: Validate standalone Part 2 RRBot model
+        shell: bash
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y liburdfdom-tools
+          source /opt/ros/jazzy/setup.bash
+          check_urdf courses/02-robot-modeling-simulation-control/modules/01-robot-3d-modeling/practicals/01-simple-rrbot/simple_rrbot.urdf

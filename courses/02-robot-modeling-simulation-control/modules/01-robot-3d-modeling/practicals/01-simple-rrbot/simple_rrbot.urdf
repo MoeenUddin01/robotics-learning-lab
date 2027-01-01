@@ -1,0 +1,56 @@
+<?xml version="1.0"?>
+<robot name="rrbot">
+
+    <link name="world"/>
+
+    <link name="single_rrbot_link1">
+        <visual>
+            <geometry>
+                <box size="0.3 0.3 0.2"/>
+            </geometry>
+        </visual>
+    </link>
+
+    <joint name="base_joint" type="fixed">
+        <parent link="world"/>
+        <child link="single_rrbot_link1"/>
+        <origin xyz="0 0 0.1" rpy="0 0 0"/>
+    </joint>
+
+    <link name="single_rrbot_link2">
+        <visual>
+            <origin xyz="0 0 0.5"/>
+            <geometry>
+                <box size="0.1 0.1 1.0"/>
+            </geometry>
+        </visual>
+    </link>
+
+    <joint name="joint1" type="revolute">
+        <parent link="single_rrbot_link1"/>
+        <child link="single_rrbot_link2"/>
+        <origin xyz="0 0 0.1" rpy="0 0 0"/>
+        <axis xyz="0 1 0"/>
+        <limit lower="-3.14" upper="3.14"
+               effort="10" velocity="2"/>
+    </joint>
+
+    <link name="single_rrbot_link3">
+        <visual>
+            <origin xyz="0 0 0.5"/>
+            <geometry>
+                <box size="0.1 0.1 1.0"/>
+            </geometry>
+        </visual>
+    </link>
+
+    <joint name="joint2" type="revolute">
+        <parent link="single_rrbot_link2"/>
+        <child link="single_rrbot_link3"/>
+        <origin xyz="0 0 1.0" rpy="0 0 0"/>
+        <axis xyz="0 1 0"/>
+        <limit lower="-3.14" upper="3.14"
+               effort="10" velocity="2"/>
+    </joint>
+
+</robot>

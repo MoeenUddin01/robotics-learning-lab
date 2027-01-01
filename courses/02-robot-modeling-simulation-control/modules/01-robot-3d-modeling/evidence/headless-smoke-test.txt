@@ -1,0 +1,6 @@
+PASS model identity: rrbot, four links, three joints, two revolute DOF
+PASS late description subscriber: retained URDF matches repository file
+PASS /joint_states and composed TF at q=(0.0, 0.0): link3 xyz=(0.0, 0.0, 1.2)
+PASS late description subscriber: retained URDF matches repository file
+PASS /joint_states and composed TF at q=(0.5, -0.25): link3 xyz=(0.479426, 0.0, 1.077583)
+PASS headless description/joint-state/TF checks; RViz rendering and slider interaction NOT tested

@@ -1,0 +1,6 @@
+robot name is: rrbot
+---------- Successfully Parsed XML ---------------
+root Link: world has 1 child(ren)
+    child(1):  single_rrbot_link1
+        child(1):  single_rrbot_link2
+            child(1):  single_rrbot_link3

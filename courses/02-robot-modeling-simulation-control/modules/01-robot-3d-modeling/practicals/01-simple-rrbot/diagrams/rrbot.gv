@@ -1,0 +1,14 @@
+digraph G {
+node [shape=box];
+"world" [label="world"];
+"single_rrbot_link1" [label="single_rrbot_link1"];
+"single_rrbot_link2" [label="single_rrbot_link2"];
+"single_rrbot_link3" [label="single_rrbot_link3"];
+node [shape=ellipse, color=blue, fontcolor=blue];
+"world" -> "base_joint" [label="xyz: 0 0 0.1 \nrpy: 0 -0 0"]
+"base_joint" -> "single_rrbot_link1"
+"single_rrbot_link1" -> "joint1" [label="xyz: 0 0 0.1 \nrpy: 0 -0 0"]
+"joint1" -> "single_rrbot_link2"
+"single_rrbot_link2" -> "joint2" [label="xyz: 0 0 1 \nrpy: 0 -0 0"]
+"joint2" -> "single_rrbot_link3"
+}

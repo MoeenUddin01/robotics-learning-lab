@@ -1,0 +1,12 @@
+{
+  "practicals/01-simple-rrbot/simple_rrbot.urdf": {
+    "sha256": "87abb3a6e2d3e4eab45e4469ae255bcd714056cb28b40be3516979a25b5895c7",
+    "source_example": "~/robotics_ws/simple_rrbot.urdf",
+    "copied_on": "2027-01-01"
+  },
+  "revision/pdfs/ROS2_URDF_RRBot_Practical_Revision_Guide.pdf": {
+    "sha256": "3f0091c827f8b517661cc5a770e120e51c4bc99dc4d01822d2d17f2922821b28",
+    "source_example": "~/Downloads/ROS2_URDF_RRBot_Practical_Revision_Guide.pdf",
+    "copied_on": "2027-01-01"
+  }
+}
